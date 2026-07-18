@@ -84,10 +84,8 @@
                 <h4>Requisitos Recomendados</h4>
                 <p>{{ currentGame.requisitos_recomendados }}</p>
               </div>
-
             </div>
           </div>
-
         </div>
 
         <aside class="right-column">
@@ -113,8 +111,10 @@
                 <strong style="text-transform: capitalize;">{{ currentGame.estado_fisico.replace(/_/g, ' ') }}</strong>
               </li>
               <li>
-                <span>Categoría</span>
-                <strong>{{ currentGame.category }}</strong>
+                <span>Categoría(s)</span>
+                <strong style="text-transform: capitalize;">
+                  {{ Array.isArray(currentGame.category) ? currentGame.category.join(', ') : currentGame.category }}
+                </strong>
               </li>
               <li>
                 <span>Disponibilidad</span>
@@ -122,7 +122,7 @@
                   <strong :class="!isOutOfStock ? 'text-green' : 'text-red'">
                     {{ !isOutOfStock ? 'En Stock' : 'Agotado' }}
                   </strong>
-                  <p v-if="isOutOfStock" style="font-size: 12px; color: #ff6b6b; margin-top: 4px; margin-bottom: 0;">
+                  <p v-if="isOutOfStock" style="font-size: 12px; color: #ef4444; margin-top: 4px; margin-bottom: 0;">
                     ¡Próximamente más copias!
                   </p>
                 </div>
@@ -136,7 +136,7 @@
             <div v-if="currentGame.manual_url" style="margin-top: 30px;">
               <h3 style="margin-bottom: 15px;">Material Extra</h3>
               <a :href="currentGame.manual_url" target="_blank" class="btn-outline-blue" style="display: block; text-align: center; text-decoration: none; padding: 12px;">
-                📄 Descargar Manual Original
+                  Descargar Manual Original
               </a>
             </div>
           </div>
@@ -148,9 +148,11 @@
           <h2>Reseñas de la comunidad</h2>
           <button class="btn-outline-blue" @click="showReviewModal = true">Escribir una reseña</button>
         </div>
+
         <div v-if="!currentGame.reviews || currentGame.reviews.length === 0" class="reviews-placeholder glass-effect">
           <p>Aún no hay reseñas. ¡Sé el primero en opinar!</p>
         </div>
+
         <div v-else class="reviews-list">
           <div class="reviews-grid">
             <div v-for="review in currentGame.reviews" :key="review.id" class="review-card glass-effect">
@@ -160,18 +162,25 @@
                   <div>
                     <h4>{{ review.user }}</h4>
                     <span class="review-date">{{ review.date }}</span>
-                    <span v-if="review.compra_verificada" class="verified-badge">✔ Compra verificada</span>
+                    <span v-if="review.compra_verificada" class="verified-badge">✓ Compra verificada</span>
                   </div>
                 </div>
                 <div class="stars">
-                  {{ '★'.repeat(review.rating) }}{{ '☆'.repeat(5 - review.rating) }}
-                </div>
+                <svg v-for="n in 5" :key="n" width="18" height="18" viewBox="0 0 24 24" 
+                     :fill="n <= review.rating ? '#fbbf24' : 'none'" 
+                     stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
               </div>
               <p class="review-text">{{ review.text }}</p>
               
-              <div class="review-actions">
+              <div class="review-actions" style="margin-top: 15px;">
                 <button class="btn-useful" :class="{ 'voted': review.voted }" @click="voteReview(review)">
-                  👍 Útil ({{ review.votos_utiles || 0 }})
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
+                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                  </svg>
+                  Útil ({{ review.votos_utiles || 0 }})
                 </button>
               </div>
             </div>
@@ -180,37 +189,45 @@
       </section>
     </main>
 
-    <div v-if="showReviewModal" class="modal-overlay" @click.self="showReviewModal = false">
-      <div class="modal-content glass-effect">
-        <h3 style="color: white; margin-bottom: 15px;">¿Qué te pareció {{ currentGame.title }}?</h3>
-        
-        <div class="star-selector">
-          <span 
-            v-for="star in 5" 
-            :key="star" 
-            @click="newReview.rating = star"
-            :class="{ 'active': star <= newReview.rating }"
-          >★</span>
-        </div>
-        <textarea 
-          v-model="newReview.text" 
-          class="form-input glass-input" 
-          placeholder="Escribe tu opinión aquí..." 
-          style="resize: vertical; min-height: 100px; width: 100%; margin-bottom: 15px;"
-          required
-        ></textarea>
-        <div style="display: flex; justify-content: flex-end; gap: 10px;">
-          <button class="btn-outline-red" @click="showReviewModal = false">Cancelar</button>
-          <button class="btn-orange" @click="submitReview" :disabled="!newReview.text.trim()">Publicar</button>
-        </div>
-      </div>
+<div v-if="showReviewModal" class="modal-overlay" @click.self="showReviewModal = false">
+  <div class="modal-content glass-effect">
+    <h3 style="color: white; margin-bottom: 20px;">¿Qué te pareció {{ currentGame.title }}?</h3>
+    
+    <div class="star-selector">
+      <svg 
+        v-for="star in 5" 
+        :key="star" 
+        @click="newReview.rating = star"
+        width="40" height="40" viewBox="0 0 24 24" 
+        :fill="star <= newReview.rating ? '#fbbf24' : 'none'" 
+        stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        class="star-svg"
+        :class="{ 'active': star <= newReview.rating }"
+      >
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+      </svg>
     </div>
+
+    <textarea 
+      v-model="newReview.text" 
+      class="form-input glass-input" 
+      placeholder="Escribe tu opinión aquí..." 
+      style="resize: vertical; min-height: 100px; width: 100%; margin-bottom: 20px;"
+      required
+    ></textarea>
+    
+    <div style="display: flex; justify-content: flex-end; gap: 10px;">
+      <button class="btn-outline-red" @click="showReviewModal = false">Cancelar</button>
+      <button class="btn-orange" @click="submitReview" :disabled="!newReview.text.trim()">Publicar Reseña</button>
+    </div>
+  </div>
+</div>
   </template>
 
   <main v-else class="not-found">
-    <div style="background-color: #164e4e; padding: 40px; border-radius: 12px; display: inline-block;">
-      <h2 style="color: #ff6b6b; margin-bottom: 15px;">Artículo no encontrado</h2>
-      <p style="color: #cbdada; margin-bottom: 25px;">El artículo que buscas no existe o ha sido eliminado por el vendedor.</p>
+    <div style="background-color: #313338; padding: 40px; border-radius: 12px; display: inline-block; border: 1px solid #41434a;">
+      <h2 style="color: #ef4444; margin-bottom: 15px;">Artículo no encontrado</h2>
+      <p style="color: #b5bac1; margin-bottom: 25px;">El artículo que buscas no existe o ha sido eliminado por el vendedor.</p>
       <button @click="router.push('/')" class="btn-orange">Volver a la Tienda</button>
     </div>
   </main>
@@ -230,7 +247,9 @@ const isAdded = ref(false);
 
 onMounted(() => {
   const localGames = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
-  allGames.value = [...initialGames, ...localGames];
+  const localIds = localGames.map(g => Number(g.id));
+  const filteredInitialGames = initialGames.filter(g => !localIds.includes(Number(g.id)));
+  allGames.value = [...filteredInitialGames, ...localGames];
 });
 
 const currentGame = computed(() => {
@@ -297,6 +316,7 @@ const newReview = ref({ rating: 5, text: '' });
 
 const submitReview = () => {
   if (!newReview.value.text.trim()) return;
+
   const games = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
   const gameIndex = games.findIndex(g => Number(g.id) === Number(currentGame.value.id));
   
@@ -312,16 +332,17 @@ const submitReview = () => {
       compra_verificada: false
     });
     localStorage.setItem('echamelosjuegos_games', JSON.stringify(games));
+    
     const localGames = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
     allGames.value = [...initialGames, ...localGames];
   }
+
   showReviewModal.value = false;
   newReview.value = { rating: 5, text: '' };
 };
 </script>
 
 <style scoped>
-
 .hero-banner-wrapper {
   position: relative;
   width: 100%;
@@ -339,55 +360,57 @@ const submitReview = () => {
   height: 100%;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  background: linear-gradient(to bottom, rgba(13, 79, 79, 0.4) 0%, rgba(13, 79, 79, 0.9) 60%, rgba(13, 79, 79, 1) 100%);
+  background: linear-gradient(to bottom, rgba(43, 45, 49, 0.4) 0%, rgba(43, 45, 49, 0.9) 60%, rgba(43, 45, 49, 1) 100%);
   z-index: 1;
 }
 
 .glass-effect {
-  background-color: rgba(10, 61, 61, 0.65) !important;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(164, 229, 229, 0.15);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  background-color: #313338 !important;
+  backdrop-filter: none;
+  border: 1px solid #41434a;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
 }
 
 .glass-input {
-  background-color: rgba(13, 79, 79, 0.5) !important;
-  border: 1px solid rgba(164, 229, 229, 0.2) !important;
+  background-color: #1e1f22 !important;
+  border: 1px solid #41434a !important;
 }
 
 .ig-layout { max-width: 1400px; width: 95%; margin: 0 auto; padding: 0 20px; color: #e0e0e0; }
 .top-content { position: relative; z-index: 2; padding-top: 40px; padding-bottom: 20px; }
 .bottom-content { position: relative; z-index: 2; padding-bottom: 60px; }
 
-.btn-back { background: transparent; border: none; color: #a4e5e5; font-size: 14px; cursor: pointer; margin-bottom: 20px; padding: 0; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-.btn-back:hover { text-decoration: underline; }
+.btn-back {
+  background: transparent; border: none; color: #b5bac1; font-size: 14px; 
+  cursor: pointer; margin-bottom: 20px; padding: 0; text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  transition: color 0.2s;
+}
+.btn-back:hover { color: #ffffff; text-decoration: underline; }
 
 .buy-card { display: flex; border-radius: 12px; overflow: hidden; }
 .cover-container { width: 35%; max-width: 500px; }
 .main-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
 .buy-info { padding: 40px 50px; width: 65%; display: flex; flex-direction: column; justify-content: center; }
+
 .buy-info h1 { font-size: 48px; color: #ffffff; margin-bottom: 25px; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
 
 .edition-select { width: 100%; padding: 15px; color: #ffffff; border-radius: 8px; margin-bottom: 30px; font-size: 16px; cursor: pointer; transition: 0.2s;}
-.edition-select:focus { border-color: #a4e5e5 !important; outline: none; }
+.edition-select:focus { border-color: #ea580c !important; outline: none; }
 
 .price-action { display: flex; align-items: center; justify-content: space-between; padding: 25px; border-radius: 8px; }
 .price { font-size: 40px; font-weight: bold; color: #ffffff; }
 
 .btn-buy { display: flex; align-items: center; justify-content: center; padding: 15px 30px; font-size: 18px; border-radius: 8px; width: 50%; }
-.btn-orange { background-color: #ff5e00; color: white; font-weight: bold; padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 15px rgba(255, 94, 0, 0.4); }
-.btn-orange:hover { background-color: #e65500; transform: translateY(-2px); }
-.btn-added { background-color: #2ecc71 !important; color: #004d00 !important; box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4) !important;}
 
 .content-split { display: grid; grid-template-columns: 2.5fr 1fr; gap: 50px; margin-bottom: 50px; }
-.content-split h2 { font-size: 24px; color: #ffffff; border-bottom: 1px solid rgba(164, 229, 229, 0.2); padding-bottom: 10px; margin-bottom: 20px; }
-.description { font-size: 16px; line-height: 1.8; color: #cbdada; margin-bottom: 40px; white-space: pre-wrap; }
+.content-split h2 { font-size: 24px; color: #ffffff; border-bottom: 1px solid #41434a; padding-bottom: 10px; margin-bottom: 20px; }
+.description { font-size: 16px; line-height: 1.8; color: #b5bac1; margin-bottom: 40px; white-space: pre-wrap; }
 
 .requirements-section { margin-top: 50px; }
 .req-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 25px; border-radius: 8px; }
-.req-box h4 { color: #8fb8b8; font-size: 14px; text-transform: uppercase; margin: 0 0 8px 0; }
-.req-box p { color: #ffffff; font-size: 15px; margin: 0; white-space: pre-wrap; line-height: 1.5; }
-.full-width { grid-column: 1 / -1; border-top: 1px solid rgba(164, 229, 229, 0.1); padding-top: 20px; margin-top: 10px; }
+.req-box h4 { color: #b5bac1; font-size: 14px; text-transform: uppercase; margin: 0 0 8px 0; }
+.req-box p { color: #f2f3f5; font-size: 15px; margin: 0; white-space: pre-wrap; line-height: 1.5; }
+.full-width { grid-column: 1 / -1; border-top: 1px solid #41434a; padding-top: 20px; margin-top: 10px; }
 
 .main-visual { height: 450px; margin-bottom: 15px; border-radius: 8px; overflow: hidden; }
 .main-visual img { width: 100%; height: 100%; object-fit: cover; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
@@ -397,53 +420,60 @@ const submitReview = () => {
 
 .sticky-aside { position: sticky; top: 20px; }
 .info-box { padding: 30px; border-radius: 8px; }
-.info-box h3 { color: #ffffff; margin-bottom: 25px; font-size: 18px; border-bottom: 1px solid rgba(164, 229, 229, 0.2); padding-bottom: 15px; }
+.info-box h3 { color: #ffffff; margin-bottom: 25px; font-size: 18px; border-bottom: 1px solid #41434a; padding-bottom: 15px; }
 .tech-details { list-style: none; padding: 0; margin: 0; }
-.tech-details li { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(164, 229, 229, 0.1); padding: 15px 0; font-size: 15px; }
+.tech-details li { display: flex; justify-content: space-between; border-bottom: 1px solid #41434a; padding: 15px 0; font-size: 15px; }
 .tech-details li:last-child { border-bottom: none; }
-.tech-details span { color: #8fb8b8; }
+.tech-details span { color: #b5bac1; }
 .tech-details strong { color: #ffffff; text-align: right; }
 
-.text-blue { color: #3498db !important; }
-.text-purple { color: #9b59b6 !important; }
-.text-green { color: #2ecc71 !important; }
-.text-red { color: #ff4444 !important; }
-.text-orange { color: #ff5e00 !important; }
+.text-blue { color: #ea580c !important; }
+.text-purple { color: #a1a1aa !important; }
+.text-green { color: #22c55e !important; }
+.text-red { color: #ef4444 !important; }
+.text-orange { color: #ea580c !important; }
 
-.reviews-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(164, 229, 229, 0.2); padding-bottom: 15px; margin-bottom: 30px; }
+.reviews-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #41434a; padding-bottom: 15px; margin-bottom: 30px; }
 .reviews-header h2 { font-size: 24px; color: #ffffff; margin: 0; }
-.reviews-placeholder { padding: 50px; text-align: center; border-radius: 8px; color: #8fb8b8; border: 1px dashed #216b6b; font-size: 18px;}
+.reviews-placeholder { padding: 50px; text-align: center; border-radius: 8px; color: #b5bac1; border: 1px dashed #41434a; font-size: 18px;}
 
 .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(450px, 1fr)); gap: 20px; }
-.review-card { padding: 25px; border-radius: 12px; border-left: 4px solid #a4e5e5; }
+.review-card { padding: 25px; border-radius: 12px; border-left: 4px solid #ea580c; }
 .review-header-inner { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
 .reviewer-info { display: flex; align-items: center; gap: 15px; }
-.avatar { width: 45px; height: 45px; border-radius: 50%; background-color: #3498db; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }
+
+.avatar { width: 45px; height: 45px; border-radius: 50%; background-color: #41434a; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }
 .reviewer-info h4 { margin: 0 0 5px 0; color: white; font-size: 16px;}
-.review-date { font-size: 13px; color: #8fb8b8; }
-.verified-badge { font-size: 12px; color: #2ecc71; margin-left: 10px; background: rgba(46, 204, 113, 0.1); padding: 3px 8px; border-radius: 4px; }
-.stars { color: #f1c40f; font-size: 20px; letter-spacing: 2px; }
-.review-text { color: #cbdada; line-height: 1.7; margin: 0 0 20px 0; font-size: 15px;}
+.review-date { font-size: 13px; color: #80848e; }
+.verified-badge { font-size: 12px; color: #22c55e; margin-left: 10px; background: rgba(34, 197, 94, 0.1); padding: 3px 8px; border-radius: 4px; }
+.stars { color: #fbbf24; font-size: 20px; letter-spacing: 2px; }
+.review-text { color: #dbdee1; line-height: 1.7; margin: 0 0 20px 0; font-size: 15px;}
 
 .review-actions { display: flex; justify-content: flex-end; }
-.btn-useful { background: transparent; border: 1px solid #8fb8b8; color: #8fb8b8; border-radius: 20px; padding: 6px 16px; font-size: 13px; cursor: pointer; transition: 0.2s; }
-.btn-useful:hover { border-color: #a4e5e5; color: #a4e5e5; }
-.btn-useful.voted { background-color: #a4e5e5; color: #0a3d3d; border-color: #a4e5e5; font-weight: bold; }
-
-.btn-outline-blue { background: transparent; border: 1px solid #a4e5e5; color: #a4e5e5; padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: 0.2s; font-weight: bold;}
-.btn-outline-blue:hover { background-color: #a4e5e5; color: #164e4e; }
-
+.btn-useful { 
+  background: transparent; 
+  border: 1px solid #80848e; 
+  color: #b5bac1; 
+  border-radius: 6px; 
+  padding: 6px 16px; 
+  font-size: 13px; 
+  cursor: pointer; 
+  transition: 0.2s; 
+  display: flex;
+  align-items: center; 
+}
+.btn-useful:hover { border-color: #ea580c; color: #ffffff; }
+.btn-useful.voted { background-color: #ea580c; color: #ffffff; border-color: #ea580c; font-weight: bold; }
 .not-found { padding: 100px 20px; text-align: center; }
-
-.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 61, 61, 0.8); backdrop-filter: blur(5px); z-index: 1000; display: flex; align-items: center; justify-content: center; }
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(43, 45, 49, 0.8); backdrop-filter: blur(5px); z-index: 1000; display: flex; align-items: center; justify-content: center; }
 .modal-content { padding: 40px; border-radius: 12px; width: 90%; max-width: 600px; }
-.star-selector { display: flex; gap: 8px; font-size: 35px; color: #cbdada; cursor: pointer; margin-bottom: 25px; justify-content: center; }
-.star-selector span:hover, .star-selector span.active { color: #f1c40f; }
 
+.star-selector { display: flex; gap: 8px; font-size: 35px; color: #b5bac1; cursor: pointer; margin-bottom: 25px; justify-content: center; }
+.star-selector span:hover, .star-selector span.active { color: #fbbf24; }
 .form-input { padding: 15px; border-radius: 8px; color: white; outline: none; transition: 0.2s; font-size: 15px;}
-.form-input:focus { border-color: #a4e5e5 !important; }
-.btn-outline-red { background: transparent; border: 1px solid #ff6b6b; color: #ff6b6b; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: bold;}
-.btn-outline-red:hover { background-color: #ff6b6b; color: white; }
+
+.btn-outline-red { background: transparent; border: 1px solid #ef4444; color: #ef4444; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: bold;}
+.btn-outline-red:hover { background-color: #ef4444; color: white; }
 
 @media (max-width: 900px) {
   .ig-layout { width: 100%; padding: 0 15px; }

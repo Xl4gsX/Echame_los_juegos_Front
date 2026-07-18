@@ -151,7 +151,6 @@ const processCheckout = () => {
   }
 
   const orderId = 'EJ-' + Math.random().toString(36).substring(2, 10).toUpperCase();
-
   const purchasedItems = JSON.parse(JSON.stringify(cart.value));
 
   const newOrder = {
@@ -173,22 +172,31 @@ const processCheckout = () => {
 
   const gamesList = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
   let inventoryChanged = false;
-  
+  const notifications = JSON.parse(localStorage.getItem('echamelosjuegos_notifications')) || [];
+
   purchasedItems.forEach(cartItem => {
     const gameIndex = gamesList.findIndex(g => String(g.id) === String(cartItem.id));
     
     if (gameIndex !== -1) {
       gamesList[gameIndex].sales = (gamesList[gameIndex].sales || 0) + cartItem.quantity;
-      
       if (gamesList[gameIndex].format === 'fisico') {
         gamesList[gameIndex].stock = Math.max(0, (gamesList[gameIndex].stock || 0) - cartItem.quantity);
       }
       inventoryChanged = true;
+
+      notifications.push({
+        id: Date.now() + Math.random(),
+        gameId: cartItem.id,
+        title: '¡Nueva Venta Realizada!',
+        message: `Has vendido ${cartItem.quantity}x unidad(es) de "${cartItem.title}". Ingresos: $${(cartItem.price * cartItem.quantity).toFixed(2)}`,
+        emoji: '💰'
+      });
     }
   });
-  
+
   if (inventoryChanged) {
     localStorage.setItem('echamelosjuegos_games', JSON.stringify(gamesList));
+    localStorage.setItem('echamelosjuegos_notifications', JSON.stringify(notifications));
   }
 
   clearCart();

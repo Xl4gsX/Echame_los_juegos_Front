@@ -18,6 +18,31 @@
         
         <div v-if="activeTab === 'dashboard'" class="tab-content">
           <div class="section-header"><h2>Mi Inventario y Finanzas</h2></div>
+
+          <div v-if="sellerNotifications.length > 0" style="margin-bottom: 30px;">
+            <h3 style="color: white; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              Alertas de Ventas
+            </h3>
+            
+            <div v-for="(notif, idx) in sellerNotifications" :key="idx" class="admin-announcement-card" style="background-color: #313338; border-left: 4px solid #ea580c; margin-bottom: 10px; border-radius: 8px; padding: 15px;">
+              <div style="display: flex; gap: 15px; align-items: center;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                <div>
+                  <h4 style="margin: 0; color: #ffffff;">{{ notif.title }}</h4>
+                  <p style="margin: 0; color: #b5bac1; font-size: 13px;">{{ notif.message }}</p>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 10px; align-items: center; margin-top: 10px;">
+                <button v-if="notif.gameId" @click="router.push(`/game/${notif.gameId}`)" class="btn-outline-secondary">Ver Artículo</button>
+                <button @click="removeNotification(idx)" class="btn-outline-secondary">Leída</button>
+              </div>
+            </div>
+          </div>
           
           <div class="dashboard-stats">
             <div class="stat-card">
@@ -73,8 +98,9 @@
                   <td>
                     <div style="display: flex; gap: 8px;">
                       <button class="btn-outline-blue" @click="editGame(index)">Editar</button>
-                      <button class="btn-outline-red" @click="deleteGame(index)">Eliminar</button>
-                    </div>
+                      <button class="btn-outline-red" @click="deleteGame(index)">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                      </button>                    </div>
                   </td>
                 </tr>
               </tbody>
@@ -103,11 +129,21 @@
               <input type="text" class="form-input" v-model="newGame.title" placeholder="Ej. Forza Horizon 5 / Figura Mario" required>
             </div>
 
-            <div class="form-group">
+            <div class="form-group span-3">
               <label class="form-label">Categoría Principal</label>
-              <select class="form-input" v-model="newGame.category">
+              <select class="form-input" v-model="newGame.mainCategory">
                 <option v-for="cat in categoriasDb" :key="cat" :value="cat">{{ cat }}</option>
               </select>
+            </div>
+
+            <div class="form-group span-3">
+              <label class="form-label">Categorías Adicionales / Etiquetas (Opcional)</label>
+              <div class="checkbox-grid">
+                <label v-for="cat in categoriasDb" :key="'sub-'+cat" class="checkbox-label" v-show="cat !== newGame.mainCategory">
+                  <input type="checkbox" :value="cat" v-model="newGame.subCategories">
+                  {{ cat }}
+                </label>
+              </div>
             </div>
 
             <div class="form-group">
@@ -173,8 +209,10 @@
             <template v-if="newGame.format === 'digital' || newGame.productType === 'abandonware'">
               <div class="span-3 req-builder-card glass-effect">
                 <div class="req-header">
-                  <h3 style="color: #a4e5e5; margin: 0 0 5px 0;">⚙️ Configurar Requisitos del Sistema (Obligatorio)</h3>
-                  <p style="color: #8fb8b8; font-size: 13px; margin: 0;">Selecciona las especificaciones para garantizar el correcto funcionamiento del juego.</p>
+                    <h3 style="color: #ea580c; margin: 0 0 5px 0; display: flex; align-items: center; gap: 8px;">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><path d="M9 9h6"></path><path d="M9 13h6"></path><path d="M9 17h6"></path></svg>
+                      Configurar Requisitos del Sistema (Obligatorio)
+                    </h3>                  <p style="color: #8fb8b8; font-size: 13px; margin: 0;">Selecciona las especificaciones para garantizar el correcto funcionamiento del juego.</p>
                 </div>
                 
                 <div class="req-tabs">
@@ -316,7 +354,11 @@
                   </div>
                 </div>
                 <div class="stars">
-                  {{ '★'.repeat(review.rating) }}{{ '☆'.repeat(5 - review.rating) }}
+                  <svg v-for="n in 5" :key="n" width="18" height="18" viewBox="0 0 24 24" 
+                      :fill="n <= review.rating ? '#fbbf24' : 'none'" 
+                      stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
                 </div>
               </div>
               <p class="review-text">{{ review.text }}</p>
@@ -348,7 +390,7 @@ const draggedIndex = ref(null);
 const dragTargetIndex = ref(null);
 const commissionRate = ref(0.005);
 
-const categoriasDb = ['Acción', 'Aventura', 'RPG', 'Estrategia', 'Deportes', 'Carreras', 'Simulación', 'Terror', 'Plataformas', 'Puzzle', 'Arcade', 'Retro'];
+const categoriasDb = ['Acción', 'Aventura', 'RPG', 'Estrategia', 'Deportes', 'Carreras', 'Simulación', 'Terror', 'Plataformas', 'Puzzle', 'Arcade', 'Retro', 'Coleccionables'];
 const plataformasDb = ['PC', 'PS5', 'PS4', 'Xbox Series X/S', 'Xbox One', 'Nintendo Switch', 'Nintendo 3DS', 'Wii U', 'PlayStation Vita', 'Retro', 'Mobile (iOS/Android)', 'Navegador'];
 
 const osList = ['Windows 10 64-bit o superior', 'Windows 11', 'Windows 7/8 (Retro)', 'MacOS 10.15 o superior', 'Linux (Ubuntu 20.04+)', 'MS-DOS'];
@@ -368,7 +410,8 @@ const newGame = ref({
   platform: 'PC',
   format: 'digital',
   estado_fisico: 'sellado',
-  category: 'Acción',
+  mainCategory: 'Acción',
+  subCategories: [],
   price: '',
   stock: 1,
   videoUrl: '',
@@ -382,7 +425,17 @@ const newGame = ref({
 
 onMounted(() => { loadInventory(); });
 
-const loadInventory = () => { vendorGames.value = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || []; };
+const sellerNotifications = ref([]);
+
+const loadInventory = () => {
+  vendorGames.value = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
+  sellerNotifications.value = JSON.parse(localStorage.getItem('echamelosjuegos_notifications')) || [];
+};
+
+const removeNotification = (index) => {
+  sellerNotifications.value.splice(index, 1);
+  localStorage.setItem('echamelosjuegos_notifications', JSON.stringify(sellerNotifications.value));
+};
 
 const totalSalesCount = computed(() => vendorGames.value.reduce((total, game) => total + (game.sales || 0), 0));
 const grossEarnings = computed(() => vendorGames.value.reduce((total, game) => total + ((game.sales || 0) * (game.price || 0)), 0));
@@ -403,12 +456,12 @@ watch(() => newGame.value.productType, (newType) => {
   if (newType === 'abandonware') {
     newGame.value.price = 0;
     newGame.value.format = 'digital';
-    newGame.value.category = 'Retro';
+    newGame.value.mainCategory = 'Retro';
   } else if (newType === 'coleccionable') {
     newGame.value.format = 'fisico';
-    newGame.value.category = 'Merchandising';
-    newGame.value.edition = ''; 
-    newGame.value.platform = ''; 
+    newGame.value.mainCategory = 'Coleccionables';
+    newGame.value.edition = '';
+    newGame.value.platform = '';
   }
 });
 
@@ -459,7 +512,7 @@ const resetForm = () => {
   uploadedImages.value = [];
   newGame.value = {
     productType: 'juego', title: '', edition: 'Standard Edition', platform: 'PC', 
-    format: 'digital', estado_fisico: 'sellado', category: 'Acción', price: '', stock: 1, videoUrl: '', manual_url: '', description: '',
+    format: 'digital', estado_fisico: 'sellado', mainCategory: 'Acción', subCategories: [], price: '', stock: 1, videoUrl: '', manual_url: '', description: '',
     emulador_recomendado: '', sistema_operativo: '', requisitos_minimos: '', requisitos_recomendados: ''
   };
   reqData.value.min = { os: 'Windows 10 64-bit o superior', ram: '8 GB', storageValue: '', storageUnit: 'GB', cpu: 'Intel Core i5', gpu: 'NVIDIA GTX 10-Series (Ej. 1060)' };
@@ -467,10 +520,41 @@ const resetForm = () => {
   activeTab.value = 'publish';
 };
 
+const parseReqs = (str, target) => {
+  if (!str) return;
+  const lines = str.split('\n');
+  lines.forEach(line => {
+    if(line.startsWith('OS: ')) target.os = line.replace('OS: ', '').trim();
+    if(line.startsWith('Procesador: ')) target.cpu = line.replace('Procesador: ', '').trim();
+    if(line.startsWith('Memoria: ')) target.ram = line.replace('Memoria: ', '').trim();
+    if(line.startsWith('Gráficos: ')) target.gpu = line.replace('Gráficos: ', '').trim();
+    if(line.startsWith('Almacenamiento: ')) {
+      const storageArr = line.replace('Almacenamiento: ', '').trim().split(' ');
+      target.storageValue = storageArr[0] || '';
+      target.storageUnit = storageArr[1] || 'GB';
+    }
+  });
+};
+
 const editGame = (index) => {
   editIndex.value = index;
   const gameToEdit = vendorGames.value[index];
   newGame.value = { ...gameToEdit };
+  
+  if (Array.isArray(gameToEdit.category)) {
+    newGame.value.mainCategory = gameToEdit.category[0] || 'Acción';
+    newGame.value.subCategories = gameToEdit.category.slice(1);
+  } else {
+    newGame.value.mainCategory = gameToEdit.category || 'Acción';
+    newGame.value.subCategories = [];
+  }
+
+  reqData.value.min = { os: 'Windows 10 64-bit o superior', ram: '8 GB', storageValue: '', storageUnit: 'GB', cpu: 'Intel Core i5', gpu: 'NVIDIA GTX 10-Series (Ej. 1060)' };
+  reqData.value.rec = { os: 'Windows 10 64-bit o superior', ram: '16 GB', storageValue: '', storageUnit: 'GB', cpu: 'Intel Core i7', gpu: 'NVIDIA RTX 30-Series o superior' };
+
+  if (gameToEdit.requisitos_minimos) parseReqs(gameToEdit.requisitos_minimos, reqData.value.min);
+  if (gameToEdit.requisitos_recomendados) parseReqs(gameToEdit.requisitos_recomendados, reqData.value.rec);
+
   uploadedImages.value = Array.isArray(gameToEdit.gallery) ? [...gameToEdit.gallery] : [];
   activeTab.value = 'publish';
 };
@@ -487,13 +571,15 @@ const publishGame = () => {
   }
 
   if (newGame.value.format === 'digital' || newGame.value.productType === 'abandonware') {
-    newGame.value.sistema_operativo = reqData.value.min.os; // Guardamos el SO mínimo
+    newGame.value.sistema_operativo = reqData.value.min.os;
     newGame.value.requisitos_minimos = buildRequirementsString(reqData.value.min);
     newGame.value.requisitos_recomendados = buildRequirementsString(reqData.value.rec);
   }
 
+  const finalCategories = [newGame.value.mainCategory, ...newGame.value.subCategories];
+  const uniqueCategories = [...new Set(finalCategories)];
+
   const gamesList = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
-  
   const gameToSave = {
     id: editIndex.value > -1 ? gamesList[editIndex.value].id : Date.now(),
     productType: newGame.value.productType,
@@ -502,7 +588,7 @@ const publishGame = () => {
     platform: newGame.value.platform,
     format: newGame.value.format,
     estado_fisico: newGame.value.format === 'fisico' ? newGame.value.estado_fisico : null,
-    category: newGame.value.category,
+    category: uniqueCategories,
     price: parseFloat(newGame.value.price) || 0,
     stock: newGame.value.format === 'fisico' ? parseInt(newGame.value.stock) : 0,
     image: uploadedImages.value[0] || '',
@@ -620,6 +706,28 @@ option { background-color: #0a3d3d; color: white; }
 .stars { color: #f1c40f; font-size: 18px; letter-spacing: 2px; }
 .review-text { color: #cbdada; line-height: 1.6; margin-bottom: 15px; }
 .review-actions { display: flex; gap: 10px; }
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 15px;
+  background: #0a3d3d;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #216b6b;
+}
+.checkbox-label {
+  color: #cbdada;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.checkbox-label input {
+  accent-color: #a4e5e5;
+  transform: scale(1.3);
+}
 
 @media (max-width: 900px) {
   .account-layout { grid-template-columns: 1fr; }

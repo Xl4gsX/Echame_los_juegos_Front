@@ -1,18 +1,14 @@
 <template>
   <nav class="main-nav">
     <router-link to="/" class="nav-logo">EchamelosJuegos</router-link>
-
     <button @click="$emit('toggleCategories')" id="categories-button">☰ Categorías</button>
-
     <input
       type="text"
       v-model="searchQuery"
       @keyup.enter="handleSearch"
       placeholder="¿Qué estás buscando?"
     >
-
     <button @click="$emit('toggleLanguage')" id="language-button">English US-USD</button>
-
     <router-link to="/cart" id="shopping-car-btn" class="cart-btn">
       <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M12 12.7499H5.386C5.1498 12.75 4.9212 12.6664 4.74067 12.5139C4.5602 12.3615 4.43953 12.1502 4.4 11.9173L2.642 1.58395C2.60233 1.35119 2.4816 1.13996 2.30113 0.987686C2.12067 0.835406 1.89213 0.7519 1.656 0.751953H1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -25,18 +21,15 @@
       <span id="cart-text">Carrito</span>
       <span v-show="cartCount > 0" class="cart-badge">{{ cartCount }}</span>
     </router-link>
-
     <div v-if="isLoggedIn">
       <button @click="$emit('toggleConfig')" id="configuration-button" class="user-btn">
-        Hola, <strong style="text-transform: capitalize;">{{ currentUser.name.split(' ')[0] }}</strong> ▾
+        Hola, <strong style="text-transform: capitalize;">{{ currentUser.name.split(' ')[0] }}</strong> ▼
       </button>
     </div>
-
     <div v-else class="auth-buttons-group">
       <button @click="$emit('openAuth', 'login')" class="btn-login-nav">Iniciar Sesión</button>
       <button @click="$emit('openAuth', 'register')" class="btn-register-nav">Registrarse</button>
     </div>
-
   </nav>
 </template>
 
@@ -57,101 +50,122 @@ const handleSearch = () => {
 </script>
 
 <style scoped>
-.main-nav { 
-  background-color: #0a3d3d; 
-  display: flex; 
-  align-items: center; 
-  justify-content: space-between; 
-  padding: 12px 24px; 
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); 
+.main-nav {
+  background-color: #1e1f22;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
-.nav-logo { 
-  color: #a4e5e5; 
-  font-size: 20px; 
-  font-weight: bold; 
-  text-decoration: none; 
-  margin-right: 15px; 
+.nav-logo {
+  color: #ea580c;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-decoration: none;
+  margin-right: 15px;
+  transition: 0.2s;
 }
 
-.main-nav button, .cart-btn { 
-  background: transparent; 
-  border: none; 
-  color: #ffffff; 
-  font-size: 14px; 
-  font-weight: 500; 
-  padding: 10px 18px; 
-  border-radius: 20px; 
-  cursor: pointer; 
-  transition: background-color 0.2s ease; 
-  text-decoration: none; 
-  display: flex; 
-  align-items: center; 
-  gap: 8px; 
+.nav-logo:hover {
+  filter: brightness(1.2);
 }
 
-.main-nav button:hover, .cart-btn:hover { 
-  background-color: #135656; 
+.main-nav button, .cart-btn {
+  background: transparent;
+  border: none;
+  color: #f2f3f5;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.main-nav input[type="text"] { 
-  flex-grow: 1; 
-  max-width: 500px; 
-  margin: 0 20px; 
-  padding: 10px 20px; 
-  border-radius: 25px; 
-  border: none; 
-  background-color: #ffffff; 
-  color: #333333; 
-  font-size: 14px; 
-  outline: none; 
+.main-nav button:hover, .cart-btn:hover {
+  background-color: #313338;
 }
 
-.cart-badge { 
-  background-color: #ff5e00; 
-  color: white; 
-  border-radius: 50%; 
-  width: 18px; 
-  height: 18px; 
-  font-size: 11px; 
-  font-weight: bold; 
-  display: flex; 
-  align-items: center; 
-  justify-content: center; 
-  box-shadow: 0 2px 5px rgba(0,0,0,0.3); 
+.main-nav input[type="text"] {
+  flex-grow: 1;
+  max-width: 500px;
+  margin: 0 20px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid #41434a;
+  background-color: #2b2d31;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
 }
 
-.auth-buttons-group { 
-  display: flex; 
-  gap: 12px; 
+.main-nav input[type="text"]::placeholder {
+  color: #80848e;
+}
+
+.main-nav input[type="text"]:focus {
+  border-color: #ea580c;
+  box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.2);
+}
+
+.cart-badge {
+  background-color: #c2410c;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.auth-buttons-group {
+  display: flex;
+  gap: 12px;
 }
 
 .btn-login-nav {
-  border: 1px solid #a4e5e5 !important;
-  color: #a4e5e5 !important;
+  border: 1px solid #ea580c !important;
+  color: #ea580c !important;
   padding: 8px 20px !important;
 }
 
-.btn-login-nav:hover { 
-  background-color: #a4e5e5 !important; 
-  color: #0a3d3d !important; 
-  font-weight: bold; 
+.btn-login-nav:hover {
+  background-color: #ea580c !important;
+  color: #f8fafc !important;
 }
 
 .btn-register-nav {
-  background-color: #ff5e00 !important;
+  background: linear-gradient(90deg, #c2410c, #9a3412) !important;
   color: white !important;
   font-weight: bold !important;
   padding: 8px 20px !important;
   border: none !important;
+  box-shadow: 0 4px 15px rgba(154, 52, 18, 0.2);
 }
 
-.btn-register-nav:hover { 
-  background-color: #e65500 !important; 
+.btn-register-nav:hover {
+  background: linear-gradient(90deg, #ea580c, #c2410c) !important;
+  transform: translateY(-1px);
 }
 
-.user-btn { 
-  background-color: #114242 !important; 
-  border: 1px solid #216b6b !important; 
+.user-btn {
+  background-color: #313338 !important;
+  border: 1px solid #41434a !important;
+}
+
+.user-btn:hover {
+  background-color: #41434a !important;
 }
 </style>

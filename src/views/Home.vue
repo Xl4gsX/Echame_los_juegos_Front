@@ -1,6 +1,5 @@
 <template>
   <main class="home-container">
-
     <div v-if="isSearchMode">
       <div class="search-header">
         <h2 class="section-title" style="margin: 0; border: none;">{{ pageTitle }}</h2>
@@ -136,14 +135,14 @@ const router = useRouter();
 
 const allGames = ref([]);
 const addedGames = ref({});
-
 const currentSlide = ref(0);
 let carouselInterval = null;
 
 onMounted(() => {
   const localGames = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
-  allGames.value = [...initialGames, ...localGames];
-
+  const localIds = localGames.map(g => Number(g.id));
+  const filteredInitialGames = initialGames.filter(g => !localIds.includes(Number(g.id)));
+  allGames.value = [...filteredInitialGames, ...localGames];
   startCarousel();
 });
 
@@ -196,6 +195,7 @@ const isSearchMode = computed(() => {
 
 const displayedGames = computed(() => {
   let filtered = allGames.value;
+
   if (route.query.category) {
     const catQuery = route.query.category.toLowerCase();
     filtered = filtered.filter(game => {
@@ -203,6 +203,7 @@ const displayedGames = computed(() => {
       return game.category && game.category.toLowerCase() === catQuery;
     });
   }
+
   if (route.query.search) {
     const searchQuery = route.query.search.toLowerCase();
     filtered = filtered.filter(game => game.title.toLowerCase().includes(searchQuery));
@@ -240,10 +241,9 @@ const handleAddToCart = (game) => {
 }
 
 .glass-effect {
-  background-color: rgba(10, 61, 61, 0.65);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(164, 229, 229, 0.1);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  background-color: #313338;
+  border: 1px solid #41434a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
 .hero-carousel {
@@ -253,7 +253,7 @@ const handleAddToCart = (game) => {
   border-radius: 16px;
   overflow: hidden;
   margin-bottom: 50px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
 .carousel-inner {
@@ -282,7 +282,7 @@ const handleAddToCart = (game) => {
   position: absolute;
   top: 0; left: 0;
   width: 100%; height: 100%;
-  background: linear-gradient(to right, rgba(13, 79, 79, 0.95) 0%, rgba(13, 79, 79, 0.4) 50%, transparent 100%);
+  background: linear-gradient(to right, rgba(43, 45, 49, 0.95) 0%, rgba(43, 45, 49, 0.4) 50%, transparent 100%);
   display: flex;
   align-items: center;
   padding: 0 50px;
@@ -293,8 +293,8 @@ const handleAddToCart = (game) => {
 }
 
 .hero-tag {
-  background-color: #a4e5e5;
-  color: #0a3d3d;
+  background-color: #ea580c;
+  color: #ffffff;
   font-size: 12px;
   font-weight: bold;
   padding: 4px 10px;
@@ -344,7 +344,7 @@ const handleAddToCart = (game) => {
 }
 
 .dot.active {
-  background-color: #ff5e00;
+  background-color: #ea580c;
   transform: scale(1.2);
 }
 
@@ -356,7 +356,7 @@ const handleAddToCart = (game) => {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  border-bottom: 1px solid rgba(164, 229, 229, 0.2);
+  border-bottom: 1px solid #41434a;
   padding-bottom: 10px;
   margin-bottom: 20px;
 }
@@ -369,11 +369,12 @@ const handleAddToCart = (game) => {
 }
 
 .view-all {
-  color: #a4e5e5;
+  color: #b5bac1;
   font-size: 14px;
   cursor: pointer;
   transition: 0.2s;
 }
+
 .view-all:hover { text-decoration: underline; color: #ffffff; }
 
 .horizontal-scroll {
@@ -389,26 +390,28 @@ const handleAddToCart = (game) => {
   display: flex;
   flex-direction: column;
   cursor: pointer;
+  background-color: #313338;
+  border: 1px solid #41434a;
 }
 
 .game-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
-  border-color: rgba(164, 229, 229, 0.3);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+  border-color: #ea580c;
 }
 
 .game-image {
   height: 140px;
   background-size: cover;
   background-position: center;
-  background-color: #0a3d3d;
+  background-color: #1e1f22;
   position: relative;
 }
 
 .badge-retro {
   position: absolute;
   top: 10px; left: 10px;
-  background-color: #ff5e00;
+  background-color: #c2410c;
   color: white;
   font-size: 11px;
   font-weight: bold;
@@ -441,7 +444,7 @@ const handleAddToCart = (game) => {
   margin-bottom: 15px;
 }
 
-.text-green { color: #2ecc71 !important; }
+.text-green { color: #22c55e !important; }
 
 .add-to-cart-btn {
   margin-top: auto;
@@ -453,20 +456,18 @@ const handleAddToCart = (game) => {
   transition: 0.2s;
 }
 
-.btn-orange { background-color: #ff5e00; color: white; border: none; cursor: pointer; }
-.btn-orange:hover { background-color: #e65500; }
-
-.btn-outline-blue { background: transparent; border: 1px solid #a4e5e5; color: #a4e5e5; cursor: pointer; }
-.btn-outline-blue:hover { background-color: #a4e5e5; color: #0a3d3d; }
-
-.btn-added { background-color: #2ecc71 !important; color: #004d00 !important; border-color: #2ecc71 !important; }
+.btn-added { 
+  background-color: #22c55e !important; 
+  color: #064e3b !important; 
+  border-color: #22c55e !important; 
+}
 
 .search-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 30px;
-  border-bottom: 1px solid rgba(164, 229, 229, 0.2);
+  border-bottom: 1px solid #41434a;
   padding-bottom: 15px;
 }
 
@@ -479,15 +480,16 @@ const handleAddToCart = (game) => {
 .empty-state {
   text-align: center;
   padding: 50px;
-  color: #cbdada;
-  background-color: rgba(10, 61, 61, 0.65);
+  color: #b5bac1;
+  background-color: #313338;
   border-radius: 12px;
+  border: 1px solid #41434a;
   font-size: 18px;
 }
 
 @media (max-width: 768px) {
   .hero-carousel { height: 250px; }
-  .hero-overlay { padding: 0 20px; background: rgba(13, 79, 79, 0.7); }
+  .hero-overlay { padding: 0 20px; background: rgba(43, 45, 49, 0.8); }
   .hero-content h2 { font-size: 26px; }
   .hero-price { font-size: 22px; }
   .horizontal-scroll { grid-template-columns: 1fr 1fr; gap: 10px; }

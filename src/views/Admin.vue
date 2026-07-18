@@ -11,12 +11,29 @@
           </div>
         </div>
         <div class="divider"></div>
-        <button class="admin-tab-btn" :class="{ active: activeTab === 'metrics' }" @click="activeTab = 'metrics'">📊 Panel Global y Finanzas</button>
-        <button class="admin-tab-btn" :class="{ active: activeTab === 'users' }" @click="activeTab = 'users'">👥 Control de Usuarios</button>
-        <button class="admin-tab-btn" :class="{ active: activeTab === 'catalog' }" @click="activeTab = 'catalog'">📦 Catálogo de Productos</button>
-        <button class="admin-tab-btn" :class="{ active: activeTab === 'promos' }" @click="activeTab = 'promos'">📢 Banners y Anuncios</button>
+
+        <button class="account-tab-btn" :class="{ active: activeTab === 'metrics' }" @click="activeTab = 'metrics'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          Panel Global y Finanzas
+        </button>        
+
+        <button class="account-tab-btn" :class="{ active: activeTab === 'users' }" @click="activeTab = 'users'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Control de Usuarios
+        </button>        
+
+        <button class="account-tab-btn" :class="{ active: activeTab === 'catalog' }" @click="activeTab = 'catalog'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+          Catálogo de Productos
+        </button>        
+
+        <button class="account-tab-btn" :class="{ active: activeTab === 'promos' }" @click="activeTab = 'promos'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          Banners y Anuncios
+        </button>
+
         <div class="divider"></div>
-        <button class="admin-tab-btn text-blue" @click="router.push('/')">Volver a la Tienda</button>
+        <button class="account-tab-btn text-orange" @click="router.push('/')">Volver a la Tienda</button>
       </aside>
 
       <section class="admin-content-area">
@@ -283,22 +300,70 @@ const removeAnnouncement = (index) => {
 </script>
 
 <style scoped>
-.page-main-wide { max-width: 1500px; width: 95%; margin: 40px auto; padding: 0; min-height: 70vh; }
+.page-main-wide { max-width: 1500px; width: 95%; margin: 40px auto; }
+.account-layout { display: grid; grid-template-columns: 280px 1fr; gap: 30px; }
+
 .admin-layout { display: grid; grid-template-columns: 280px 1fr; gap: 30px; }
 
-.admin-sidebar { background-color: #0a3d3d; border-radius: 15px; padding: 25px 0; height: fit-content; box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
-.admin-profile-summary { display: flex; align-items: center; gap: 15px; padding: 0 25px 15px 25px; }
-.admin-avatar { width: 45px; height: 45px; background-color: #ff5e00; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }
+.admin-sidebar { 
+  background-color: #313338; 
+  border-radius: 12px; 
+  padding: 25px 0; 
+  height: fit-content; 
+  border: 1px solid #41434a; 
+}
+
+.admin-profile-summary { display: flex; align-items: center; gap: 15px; padding: 0 25px 20px 25px; }
+.admin-avatar { width: 40px; height: 40px; background-color: #ea580c; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
 .admin-profile-summary h4 { margin: 0; color: white; font-size: 16px; }
-.admin-profile-summary span { color: #8fb8b8; font-size: 12px; }
+.admin-profile-summary span { color: #b5bac1; font-size: 12px; }
 
-.admin-tab-btn { display: block; width: 100%; text-align: left; background: transparent; border: none; color: #cbdada; padding: 15px 25px; font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.2s; border-left: 4px solid transparent; }
-.admin-tab-btn:hover { background-color: #135656; color: #ffffff; }
-.admin-tab-btn.active { background-color: #164e4e; color: #a4e5e5; border-left: 4px solid #a4e5e5; font-weight: bold; }
-.divider { height: 1px; background-color: #216b6b; margin: 15px 0; }
-.text-blue { color: #a4e5e5 !important; }
+.account-tab-btn { 
+  display: flex !important; 
+  align-items: center; 
+  gap: 12px;
+  width: 100%; 
+  text-align: left; 
+  background: transparent; 
+  border: none; 
+  padding: 15px 25px; 
+  font-size: 14px; 
+  font-weight: 500; 
+  cursor: pointer; 
+  transition: 0.2s; 
+  border-left: 4px solid transparent;
+  color: #b5bac1;
+}
 
-.admin-content-area { background-color: #164e4e; border-radius: 15px; padding: 40px; box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
+.account-tab-btn:hover { 
+  background-color: #1e1f22; 
+  color: #ffffff;
+}
+
+.account-tab-btn.active { 
+  background-color: #1e1f22; 
+  color: #ffffff;
+  border-left: 4px solid #ea580c;
+  font-weight: bold; 
+}
+.divider { height: 1px; background-color: #41434a; margin: 15px 0; }
+.text-orange { color: #ea580c !important; font-weight: bold; }
+
+.admin-content-area { 
+  background-color: #313338 !important; 
+  border-radius: 12px; 
+  padding: 40px; 
+  border: 1px solid #41434a !important;
+}
+
+.admin-sidebar { 
+  background-color: #313338; 
+  border-radius: 12px; 
+  padding: 25px 0; 
+  height: fit-content; 
+  border: 1px solid #41434a; 
+}
+
 .tab-content { animation: fadeIn 0.3s ease-in-out; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -314,13 +379,38 @@ const removeAnnouncement = (index) => {
 .border-blue { border-top-color: #3498db; }
 .border-green { border-top-color: #2ecc71; }
 .border-orange { border-top-color: #ff5e00; }
-.glass-effect { background-color: #0a3d3d; }
+.glass-effect { 
+  background-color: #2f3136 !important; 
+  border: 1px solid #4f545c !important; 
+}
+.admin-content-area { 
+  background-color: #36393f !important;
+  border-radius: 12px; 
+  padding: 40px; 
+  border: 1px solid #4f545c !important;
+}
 
-.table-container { overflow-x: auto; background-color: #0a3d3d; border-radius: 12px; border: 1px solid #216b6b; }
-.admin-table { width: 100%; border-collapse: collapse; text-align: left; color: #ffffff; }
-.admin-table th { color: #a4e5e5; padding: 15px; border-bottom: 2px solid #216b6b; font-weight: 600; font-size: 14px; background-color: rgba(0,0,0,0.1); }
-.admin-table td { padding: 15px; border-bottom: 1px solid rgba(164, 229, 229, 0.1); font-size: 14px; }
-.admin-table tr:hover { background-color: rgba(164, 229, 229, 0.03); }
+.table-container { 
+  overflow-x: auto; 
+  background-color: #2f3136 !important;
+  border-radius: 12px; 
+  border: 1px solid #4f545c !important; 
+}
+
+.admin-table tr:hover { 
+  background-color: #36393f !important; 
+}
+
+.admin-table th { 
+  color: #ea580c; 
+  padding: 15px; 
+  border-bottom: 1px solid #4f545c !important;
+}
+
+.admin-table td { 
+  padding: 15px; 
+  border-bottom: 1px solid #4f545c !important; 
+}
 
 .role-badge { font-size: 11px; font-weight: bold; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; }
 .role-badge.admin { background-color: #ff4444; color: white; }
@@ -335,19 +425,45 @@ const removeAnnouncement = (index) => {
 .btn-outline-red:hover { background-color: #ff6b6b; color: white; }
 
 .promo-manager-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px; }
-.promo-form { padding: 25px; border-radius: 12px; border: 1px solid #216b6b; height: fit-content; }
-.promo-form h3, .promo-list h3 { color: white; font-size: 16px; margin-bottom: 20px; }
+.promo-form { 
+  padding: 25px; 
+  border-radius: 12px; 
+  background-color: #2f3136 !important;
+  border: 1px solid #4f545c !important;
+  height: fit-content; 
+}
+.promo-form h3, .promo-list h3 { 
+  color: #ffffff; 
+  font-size: 16px; 
+  margin-bottom: 20px; 
+}
 .form-row { display: grid; grid-template-columns: 1fr 2fr; gap: 15px; }
-
 .form-group { display: flex; flex-direction: column; margin-bottom: 15px; }
 .form-label { color: #cbdada; margin-bottom: 6px; font-size: 13px; }
-.form-input { padding: 12px; border-radius: 6px; border: 1px solid #216b6b; background-color: #0a3d3d; color: white; outline: none; font-size: 14px; }
-.form-input:focus { border-color: #a4e5e5; }
+.form-input { 
+  padding: 12px; 
+  border-radius: 6px; 
+  border: 1px solid #4f545c !important;
+  background-color: #36393f !important;
+  color: white !important; 
+  outline: none; 
+  font-size: 14px; 
+}
+.form-input:focus { 
+  border-color: #ea580c !important;
+}
 .btn-orange { background-color: #ff5e00; color: white; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; transition: 0.2s; }
 .btn-orange:hover { background-color: #e65500; }
 
 .promo-list { display: flex; flex-direction: column; gap: 15px; }
-.empty-state { text-align: center; padding: 30px; color: #8fb8b8; border: 1px dashed #216b6b; border-radius: 8px; }
+.empty-state { 
+  text-align: center; 
+  padding: 30px; 
+  color: #b5bac1 !important; 
+  background-color: #2f3136 !important;
+  border: 1px dashed #4f545c !important; 
+  border-radius: 8px; 
+}
 
 .admin-announcement-card { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-radius: 8px; color: white; position: relative; }
 .admin-announcement-card h4 { margin: 0 0 4px 0; font-size: 15px; }

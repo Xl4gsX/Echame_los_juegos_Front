@@ -1,7 +1,7 @@
 <template>
   <div class="ui-panel categories-menu">
     <div class="cat-section">
-      <button class="cat-header">Géneros</button>
+      <span class="cat-header">Géneros</span>
       <div class="cat-submenu">
         <button @click="filterByCategory('Acción')">Acción</button>
         <button @click="filterByCategory('Aventura')">Aventura</button>
@@ -13,10 +13,17 @@
     </div>
     
     <div class="cat-section">
-      <button class="cat-header">Formatos</button>
+      <span class="cat-header">Formatos</span>
       <div class="cat-submenu">
         <button @click="filterByFormat('digital')">Clave Digital</button>
         <button @click="filterByFormat('fisico')">Copia Física</button>
+      </div>
+    </div>
+
+    <div class="cat-section">
+      <span class="cat-header">Especiales</span>
+      <div class="cat-submenu">
+        <button @click="filterByCategory('Coleccionables')">Coleccionables y Merch</button>
       </div>
     </div>
   </div>
@@ -44,25 +51,28 @@ const filterByFormat = (fmt) => {
   top: 65px;
   left: 24px;
   width: 220px;
-  padding: 8px;
+  padding: 12px 8px;
 }
+
 .cat-section {
-  position: relative;
+  margin-bottom: 12px;
 }
+
+.cat-section:last-child {
+  margin-bottom: 0;
+}
+
 .cat-header {
   display: block;
   width: 100%;
   text-align: left;
-  background: transparent;
-  border: none;
-  color: #ffffff;
-  padding: 12px 16px;
-  font-size: 14px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-.cat-header:hover {
-  background-color: #216b6b;
+  color: #ea580c;
+  font-weight: 900;
+  padding: 8px 16px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: default;
 }
 
 .cat-submenu button {
@@ -71,14 +81,16 @@ const filterByFormat = (fmt) => {
   text-align: left;
   background: transparent;
   border: none;
-  color: #cbdada;
-  padding: 8px 16px 8px 28px;
-  font-size: 13px;
-  border-radius: 8px;
+  color: #b5bac1;
+  padding: 10px 16px 10px 24px;
+  font-size: 14px;
+  border-radius: 6px;
   cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
 }
+
 .cat-submenu button:hover {
-  background-color: #216b6b;
+  background-color: #41434a;
   color: #ffffff;
 }
 </style>

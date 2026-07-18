@@ -294,3 +294,87 @@ code {
     border-right-color: var(--border);
   }
 }
+
+body, .app-container { 
+  background-color: #2b2d31 !important; 
+  color: #f2f3f5 !important; 
+}
+
+.main-nav { 
+  background-color: #1e1f22 !important; 
+  border-bottom: none !important; 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15) !important; 
+}
+
+/* Paneles y tarjetas */
+.account-sidebar, .account-content-area, .ui-panel, .glass-effect, 
+.cart-summary, .empty-state, .saved-data-card, .order-card, .review-card, 
+.receipt-pro-container, .auth-fullscreen-layout, .config-menu, .stat-card,
+.file-upload-box, .checkbox-grid, .req-builder-card, .promo-form, .table-container, .info-box { 
+  background-color: #313338 !important; 
+  border-color: #41434a !important; 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important; 
+  backdrop-filter: none !important; 
+}
+
+.btn-orange, .btn-auth-orange, .btn-success { 
+  background: linear-gradient(90deg, #c2410c, #9a3412) !important; 
+  color: #f8fafc !important; /* Blanco suave, sin destello */
+  border: none !important; 
+  box-shadow: 0 4px 15px rgba(154, 52, 18, 0.2) !important;
+  font-weight: bold !important;
+}
+
+.btn-orange:hover, .btn-auth-orange:hover { 
+  background: linear-gradient(90deg, #ea580c, #c2410c) !important; 
+  transform: translateY(-2px);
+}
+
+.text-orange, .text-blue, .text-green { color: #ea580c !important; }
+.cart-badge { background-color: #c2410c !important; color: white !important; }
+.nav-logo { color: #ea580c !important; font-weight: 900 !important; letter-spacing: 1px !important; } 
+.cart-btn span, .sub-title, .cat-header { color: #f2f3f5 !important; }
+
+.btn-outline-blue { border-color: #c2410c !important; color: #c2410c !important; }
+.btn-outline-blue:hover { background-color: #c2410c !important; color: #f8fafc !important; }
+
+.form-input, .input-dark, .edition-select, .radio-group, input[type="text"], textarea, select { 
+  background-color: #1e1f22 !important; 
+  color: #ffffff !important; 
+  border: 1px solid #41434a !important; 
+}
+
+.form-input:focus, .input-dark:focus, input[type="text"]:focus, textarea:focus { 
+  border-color: #ea580c !important; 
+  box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.2) !important;
+  outline: none !important;
+}
+
+.section-header, .divider, .border-bottom, .invoice-header, .pro-table th { border-color: #41434a !important; }
+h1, h2, h3, h4, strong { color: #ffffff !important; }
+p, span, label, .form-label, .account-tab-btn { color: #b5bac1 !important; }
+
+.account-tab-btn.active { 
+  background-color: #41434a !important; 
+  border-left-color: #ea580c !important; 
+  color: #ffffff !important; 
+}
+.account-tab-btn:hover { 
+  background-color: #41434a !important; 
+  color: #ffffff !important; 
+}
+
+.admin-table th, .inventory-table th, .pro-table th { 
+  background-color: #2b2d31 !important; 
+  color: #dbdee1 !important; 
+}
+.admin-table td, .inventory-table td, .pro-table td { 
+  border-color: #41434a !important; 
+  color: #dbdee1 !important; 
+}
+
+.main-footer { 
+  background-color: #1e1f22 !important; 
+  border-top: 1px solid #41434a !important; 
+  color: #80848e !important; 
+}
