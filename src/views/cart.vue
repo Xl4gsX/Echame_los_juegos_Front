@@ -165,14 +165,14 @@ const processCheckout = () => {
     taxes: taxes.toFixed(2)
   };
 
-  const history = JSON.parse(localStorage.getItem('echamelosjuegos_history')) || [];
+  const history = JSON.parse(localStorage.getItem('CódigoGamer_history')) || [];
   history.push(newOrder);
-  localStorage.setItem('echamelosjuegos_history', JSON.stringify(history));
+  localStorage.setItem('CódigoGamer_history', JSON.stringify(history));
   localStorage.setItem('lastOrder', JSON.stringify(newOrder));
 
-  const gamesList = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
+  const gamesList = JSON.parse(localStorage.getItem('CódigoGamer_games')) || [];
   let inventoryChanged = false;
-  const notifications = JSON.parse(localStorage.getItem('echamelosjuegos_notifications')) || [];
+  const notifications = JSON.parse(localStorage.getItem('CódigoGamer_notifications')) || [];
 
   purchasedItems.forEach(cartItem => {
     const gameIndex = gamesList.findIndex(g => String(g.id) === String(cartItem.id));
@@ -195,8 +195,8 @@ const processCheckout = () => {
   });
 
   if (inventoryChanged) {
-    localStorage.setItem('echamelosjuegos_games', JSON.stringify(gamesList));
-    localStorage.setItem('echamelosjuegos_notifications', JSON.stringify(notifications));
+    localStorage.setItem('CódigoGamer_games', JSON.stringify(gamesList));
+    localStorage.setItem('CódigoGamer_notifications', JSON.stringify(notifications));
   }
 
   clearCart();

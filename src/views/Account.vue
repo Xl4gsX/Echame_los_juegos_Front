@@ -252,9 +252,9 @@
               
               <div class="receipt-header">
                 <div class="store-info">
-                  <h2 style="color: #1e1f22; margin: 0; font-size: 28px; font-weight: 900;">ECHAMELOSJUEGOS</h2>
+                  <h2 style="color: #1e1f22; margin: 0; font-size: 28px; font-weight: 900;">CódigoGamer</h2>
                   <p style="margin: 5px 0; color: #555; font-size: 14px;">La mejor tienda de videojuegos y abandonware</p>
-                  <p style="margin: 0; color: #777; font-size: 13px;">contacto@echamelosjuegos.com | echamelosjuegos.com</p>
+                  <p style="margin: 0; color: #777; font-size: 13px;">contacto@codigogamer.com | códigogamer.com</p>
                 </div>
                 <div class="order-info">
                   <h1 style="color: #ea580c; margin: 0 0 10px 0; font-size: 22px; text-transform: uppercase;">Comprobante de Compra</h1>
@@ -303,7 +303,7 @@
                     Si adquiriste un juego digital, la clave de activación ya fue enviada a tu correo electrónico. Si adquiriste un artículo físico, te notificaremos en cuanto el vendedor realice el envío.
                   </p>
                   <p style="font-size: 13px; color: #666; margin-top: 8px;">
-                    ¿Tienes dudas o problemas con tu orden? Contáctanos en <strong>soporte@echamelosjuegos.com</strong>
+                    ¿Tienes dudas o problemas con tu orden? Contáctanos en <strong>soporte@codigogamer.com</strong>
                   </p>
                 </div>
                 
@@ -363,7 +363,7 @@ const saveProfile = () => {
       currentUser.value.password = user.value.password;
     }
     
-    localStorage.setItem('echamelosjuegos_auth_user', JSON.stringify(currentUser.value));
+    localStorage.setItem('CódigoGamer_auth_user', JSON.stringify(currentUser.value));
     
     saveForm('perfil');
     user.value.password = '';
@@ -379,19 +379,19 @@ const sellerForm = ref({
 const submitSellerRequest = () => {
   if (currentUser.value) {
     currentUser.value.solicitudVendedor = 'pendiente';
-    localStorage.setItem('echamelosjuegos_auth_user', JSON.stringify(currentUser.value));
+    localStorage.setItem('CódigoGamer_auth_user', JSON.stringify(currentUser.value));
     alert("¡Solicitud enviada! Un administrador la revisará pronto.");
   }
 };
 
-const savedPayments = ref(JSON.parse(localStorage.getItem('echamelosjuegos_payments')) || [
+const savedPayments = ref(JSON.parse(localStorage.getItem('CódigoGamer_payments')) || [
   { id: 1, last4: '4242', exp: '12/28', brand: 'VISA', name: 'Brian Ortiz', number: '**** **** **** 4242', cvc: '123' }
 ]);
 
 const paymentForm = ref({ id: null, name: '', number: '', exp: '', cvc: '' });
 
 const updatePaymentsStorage = () => {
-  localStorage.setItem('echamelosjuegos_payments', JSON.stringify(savedPayments.value));
+  localStorage.setItem('CódigoGamer_payments', JSON.stringify(savedPayments.value));
 };
 
 const deletePayment = (id) => {
@@ -430,14 +430,14 @@ const submitPaymentForm = () => {
   cancelEditPayment();
 };
 
-const savedAddresses = ref(JSON.parse(localStorage.getItem('echamelosjuegos_addresses')) || [
+const savedAddresses = ref(JSON.parse(localStorage.getItem('CódigoGamer_addresses')) || [
   { id: 1, title: 'Casa', street: 'Av. Siempre Viva 742', city: 'Springfield', zip: '12345', details: '' }
 ]);
 
 const addressForm = ref({ id: null, title: '', street: '', city: '', zip: '', details: '' });
 
 const updateAddressesStorage = () => {
-  localStorage.setItem('echamelosjuegos_addresses', JSON.stringify(savedAddresses.value));
+  localStorage.setItem('CódigoGamer_addresses', JSON.stringify(savedAddresses.value));
 };
 
 const deleteAddress = (id) => {
@@ -471,12 +471,12 @@ const orderHistory = ref([]);
 const selectedOrder = ref(null);
 
 onMounted(() => {
-  const history = JSON.parse(localStorage.getItem('echamelosjuegos_history')) || [];
+  const history = JSON.parse(localStorage.getItem('CódigoGamer_history')) || [];
   orderHistory.value = history.reverse();
 });
 
 const getGameImage = (id) => {
-  const localGames = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
+  const localGames = JSON.parse(localStorage.getItem('CódigoGamer_games')) || [];
   const allGames = [...initialGames, ...localGames];
   const game = allGames.find(g => Number(g.id) === Number(id));
   return game ? (game.gallery && game.gallery.length > 0 ? game.gallery[0] : game.image) : '';

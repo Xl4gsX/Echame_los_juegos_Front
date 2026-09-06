@@ -104,7 +104,9 @@
     <router-view :key="$route.fullPath" />
     
     <footer class="main-footer">
-      EchamelosJuegos.com es una página destinada a la venta de videojuegos y abandonware.
+      CódigoGamer es una página destinada a la venta de claves de videojuegos digitales, 
+      así como pone a dispocisión de cualquier persona la posibilidad de descargar cualquier 
+      juego abandonware de forma gratuita.
     </footer>
   </div>
 </template>
@@ -122,7 +124,7 @@ const authMode = ref('login');
 
 const globalAnnouncements = ref([]);
 const loadAnnouncements = () => {
-  globalAnnouncements.value = JSON.parse(localStorage.getItem('echamelosjuegos_announcements')) || [];
+  globalAnnouncements.value = JSON.parse(localStorage.getItem('CódigoGamer_announcements')) || [];
 };
 
 onMounted(() => {

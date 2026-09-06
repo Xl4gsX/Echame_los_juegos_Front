@@ -246,7 +246,7 @@ const allGames = ref([]);
 const isAdded = ref(false);
 
 onMounted(() => {
-  const localGames = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
+  const localGames = JSON.parse(localStorage.getItem('CódigoGamer_games')) || [];
   const localIds = localGames.map(g => Number(g.id));
   const filteredInitialGames = initialGames.filter(g => !localIds.includes(Number(g.id)));
   allGames.value = [...filteredInitialGames, ...localGames];
@@ -317,7 +317,7 @@ const newReview = ref({ rating: 5, text: '' });
 const submitReview = () => {
   if (!newReview.value.text.trim()) return;
 
-  const games = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
+  const games = JSON.parse(localStorage.getItem('CódigoGamer_games')) || [];
   const gameIndex = games.findIndex(g => Number(g.id) === Number(currentGame.value.id));
   
   if (gameIndex > -1) {
@@ -331,9 +331,9 @@ const submitReview = () => {
       votos_utiles: 0,
       compra_verificada: false
     });
-    localStorage.setItem('echamelosjuegos_games', JSON.stringify(games));
+    localStorage.setItem('CódigoGamer_games', JSON.stringify(games));
     
-    const localGames = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
+    const localGames = JSON.parse(localStorage.getItem('CódigoGamer_games')) || [];
     allGames.value = [...initialGames, ...localGames];
   }
 

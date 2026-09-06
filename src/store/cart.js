@@ -2,7 +2,7 @@ import { ref, computed } from 'vue';
 
 let rawCart = [];
 try {
-  rawCart = JSON.parse(localStorage.getItem('echamelosjuegos_cart')) || [];
+  rawCart = JSON.parse(localStorage.getItem('CódigoGamer_cart')) || [];
   if (!Array.isArray(rawCart)) rawCart = [];
 } catch (error) {
   rawCart = [];
@@ -13,7 +13,7 @@ const validCart = rawCart.filter(item => item && item.price !== undefined && ite
 export const cart = ref(validCart);
 
 const saveToLocalStorage = () => {
-  localStorage.setItem('echamelosjuegos_cart', JSON.stringify(cart.value));
+  localStorage.setItem('CódigoGamer_cart', JSON.stringify(cart.value));
 };
 
 export const addToCart = (game, format = 'digital', edition = 'Standard Edition') => {

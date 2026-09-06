@@ -4,7 +4,7 @@ const API_BASE_URL = 'http://localhost:3000/api'; // Cambia esto por tu URL real
 export const apiClient = {
   async getProducts() {
 
-    return JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
+    return JSON.parse(localStorage.getItem('CódigoGamer_games')) || [];
   },
   
   async updateProduct(id, data) {
@@ -30,5 +30,5 @@ export const loginUser = (email, password) => {
        : 'comprador'
   };
   currentUser.value = user;
-  localStorage.setItem('echamelosjuegos_auth_user', JSON.stringify(user));
+  localStorage.setItem('CódigoGamer_auth_user', JSON.stringify(user));
 };

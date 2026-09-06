@@ -7,7 +7,7 @@
           <div class="admin-avatar">A</div>
           <div>
             <h4>Admin Central</h4>
-            <span>EchamelosJuegos</span>
+            <span>CódigoGamer</span>
           </div>
         </div>
         <div class="divider"></div>
@@ -247,11 +247,11 @@ const mockOrders = ref([
 
 onMounted(() => {
   loadProducts();
-  announcements.value = JSON.parse(localStorage.getItem('echamelosjuegos_announcements')) || [];
+  announcements.value = JSON.parse(localStorage.getItem('CódigoGamer_announcements')) || [];
 });
 
 const loadProducts = () => {
-  const localGames = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
+  const localGames = JSON.parse(localStorage.getItem('CódigoGamer_games')) || [];
   allGames.value = [...initialGames, ...localGames];
 };
 
@@ -266,36 +266,36 @@ const globalFinance = computed(() => {
 });
 
 const toggleFeatured = (game) => {
-  const localGames = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
+  const localGames = JSON.parse(localStorage.getItem('CódigoGamer_games')) || [];
   const idx = localGames.findIndex(g => Number(g.id) === Number(game.id));
   if (idx > -1) {
     localGames[idx].isFlash = game.isFlash;
-    localStorage.setItem('echamelosjuegos_games', JSON.stringify(localGames));
+    localStorage.setItem('CódigoGamer_games', JSON.stringify(localGames));
   } else {
     game.isFlash = game.isFlash;
     localGames.push(game);
-    localStorage.setItem('echamelosjuegos_games', JSON.stringify(localGames));
+    localStorage.setItem('CódigoGamer_games', JSON.stringify(localGames));
   }
 };
 
 const deleteProduct = (id) => {
   if (confirm('¿Estás seguro de eliminar este artículo del catálogo global de forma permanente?')) {
-    let localGames = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
+    let localGames = JSON.parse(localStorage.getItem('CódigoGamer_games')) || [];
     localGames = localGames.filter(g => Number(g.id) !== Number(id));
-    localStorage.setItem('echamelosjuegos_games', JSON.stringify(localGames));
+    localStorage.setItem('CódigoGamer_games', JSON.stringify(localGames));
     loadProducts();
   }
 };
 
 const createAnnouncement = () => {
   announcements.value.push({ ...newAnnouncement.value });
-  localStorage.setItem('echamelosjuegos_announcements', JSON.stringify(announcements.value));
+  localStorage.setItem('CódigoGamer_announcements', JSON.stringify(announcements.value));
   newAnnouncement.value = { title: '', content: '', emoji: '🔥', color: 'indigo' };
 };
 
 const removeAnnouncement = (index) => {
   announcements.value.splice(index, 1);
-  localStorage.setItem('echamelosjuegos_announcements', JSON.stringify(announcements.value));
+  localStorage.setItem('CódigoGamer_announcements', JSON.stringify(announcements.value));
 };
 </script>
 

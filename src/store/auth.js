@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue';
 
-const storedUser = JSON.parse(localStorage.getItem('echamelosjuegos_auth_user'));
+const storedUser = JSON.parse(localStorage.getItem('CódigoGamer_auth_user'));
 
 export const currentUser = ref(storedUser || null);
 
@@ -15,16 +15,16 @@ export const loginUser = (email, password) => {
        : email.includes('vendedor') ? 'vendedor' 
        : 'comprador'  };
   currentUser.value = user;
-  localStorage.setItem('echamelosjuegos_auth_user', JSON.stringify(user));
+  localStorage.setItem('CódigoGamer_auth_user', JSON.stringify(user));
 };
 
 export const registerUser = (name, email, password) => {
   const newUser = { id: Date.now(), name, email };
   currentUser.value = newUser;
-  localStorage.setItem('echamelosjuegos_auth_user', JSON.stringify(newUser));
+  localStorage.setItem('CódigoGamer_auth_user', JSON.stringify(newUser));
 };
 
 export const logoutUser = () => {
   currentUser.value = null;
-  localStorage.removeItem('echamelosjuegos_auth_user');
+  localStorage.removeItem('CódigoGamer_auth_user');
 };

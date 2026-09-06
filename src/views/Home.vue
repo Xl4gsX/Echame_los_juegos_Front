@@ -139,7 +139,7 @@ const currentSlide = ref(0);
 let carouselInterval = null;
 
 onMounted(() => {
-  const localGames = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
+  const localGames = JSON.parse(localStorage.getItem('CódigoGamer_games')) || [];
   const localIds = localGames.map(g => Number(g.id));
   const filteredInitialGames = initialGames.filter(g => !localIds.includes(Number(g.id)));
   allGames.value = [...filteredInitialGames, ...localGames];

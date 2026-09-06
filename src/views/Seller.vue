@@ -428,13 +428,13 @@ onMounted(() => { loadInventory(); });
 const sellerNotifications = ref([]);
 
 const loadInventory = () => {
-  vendorGames.value = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
-  sellerNotifications.value = JSON.parse(localStorage.getItem('echamelosjuegos_notifications')) || [];
+  vendorGames.value = JSON.parse(localStorage.getItem('CódigoGamer_games')) || [];
+  sellerNotifications.value = JSON.parse(localStorage.getItem('CódigoGamer_notifications')) || [];
 };
 
 const removeNotification = (index) => {
   sellerNotifications.value.splice(index, 1);
-  localStorage.setItem('echamelosjuegos_notifications', JSON.stringify(sellerNotifications.value));
+  localStorage.setItem('CódigoGamer_notifications', JSON.stringify(sellerNotifications.value));
 };
 
 const totalSalesCount = computed(() => vendorGames.value.reduce((total, game) => total + (game.sales || 0), 0));
@@ -579,7 +579,7 @@ const publishGame = () => {
   const finalCategories = [newGame.value.mainCategory, ...newGame.value.subCategories];
   const uniqueCategories = [...new Set(finalCategories)];
 
-  const gamesList = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
+  const gamesList = JSON.parse(localStorage.getItem('CódigoGamer_games')) || [];
   const gameToSave = {
     id: editIndex.value > -1 ? gamesList[editIndex.value].id : Date.now(),
     productType: newGame.value.productType,
@@ -608,7 +608,7 @@ const publishGame = () => {
   try {
     if (editIndex.value > -1) { gamesList[editIndex.value] = gameToSave; } 
     else { gamesList.push(gameToSave); }
-    localStorage.setItem('echamelosjuegos_games', JSON.stringify(gamesList));
+    localStorage.setItem('CódigoGamer_games', JSON.stringify(gamesList));
     
     loadInventory();
     publishSuccess.value = true;
@@ -620,9 +620,9 @@ const publishGame = () => {
 
 const deleteGame = (index) => {
   if(confirm('¿Estás seguro de que deseas eliminar esta publicación permanentemente?')) {
-    const gamesList = JSON.parse(localStorage.getItem('echamelosjuegos_games')) || [];
+    const gamesList = JSON.parse(localStorage.getItem('CódigoGamer_games')) || [];
     gamesList.splice(index, 1);
-    localStorage.setItem('echamelosjuegos_games', JSON.stringify(gamesList));
+    localStorage.setItem('CódigoGamer_games', JSON.stringify(gamesList));
     loadInventory();
   }
 };

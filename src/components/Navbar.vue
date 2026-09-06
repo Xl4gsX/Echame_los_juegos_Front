@@ -1,6 +1,6 @@
 <template>
   <nav class="main-nav">
-    <router-link to="/" class="nav-logo">EchamelosJuegos</router-link>
+    <router-link to="/" class="nav-logo">CódigoGamer</router-link>
     <button @click="$emit('toggleCategories')" id="categories-button">☰ Categorías</button>
     <input
       type="text"
